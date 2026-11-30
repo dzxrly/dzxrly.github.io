@@ -45,7 +45,7 @@ export function pageFromPath(path: string): SitePage | undefined {
 
 const localeStorageKey = 'site-locale';
 const crawlerUserAgent =
-  /bot|crawler|spider|slurp|bingpreview|lighthouse|facebookexternalhit|twitterbot|discordbot|telegrambot|whatsapp|applebot|petalbot|bytespider|yandex|sogou|yisouspider/i;
+  /bot|crawler|spider|slurp|bingpreview|lighthouse|facebookexternalhit|twitterbot|discordbot|telegrambot|whatsapp|applebot|petalbot|bytespider|yandex|sogou|yisouspider|google-inspectiontool|googleother|adsbot|apis-google|mediapartners-google/i;
 
 export function resolveBrowserLocale(languages: readonly string[]): SiteLocale {
   for (const rawTag of languages) {

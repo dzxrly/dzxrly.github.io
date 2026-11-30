@@ -112,7 +112,7 @@ export default defineConfig((ctx) => {
       // directives: [],
 
       // Quasar plugins
-      plugins: ['LoadingBar', 'Meta'],
+      plugins: ['LoadingBar'],
     },
 
     // animations: 'all', // --- includes all animations

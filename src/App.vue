@@ -1,25 +1,35 @@
 <script lang="ts" setup>
-import { inject, onMounted, ref } from 'vue';
-import { type EventBus, useMeta } from 'quasar';
-import { useRoute } from 'vue-router';
+import { inject, onMounted, ref, watch } from 'vue';
+import type { EventBus } from 'quasar';
+import { useRoute, useRouter } from 'vue-router';
 import githubReposSnapshot from 'src/data/github-repos-snapshot.json';
 import { localeFromPath, pageFromPath } from 'src/site/navigation';
-import { pageMeta } from 'src/site/seo';
+import { pageMeta, syncPageMeta } from 'src/site/seo';
 
 const bus = inject<EventBus>('eventBus');
 const setBackgroundCover = ref<boolean>(false);
 const route = useRoute();
+const router = useRouter();
+const routerReady = ref(false);
 
 bus?.on('set-background-cover', (value: boolean) => {
   setBackgroundCover.value = value;
 });
 
-// Quasar's SPA Meta plugin inserts its own tags after mounting.
-onMounted(() => {
-  document.head.querySelectorAll('[data-prerender-seo]').forEach((tag) => tag.remove());
+onMounted(async () => {
+  await router.isReady();
+  routerReady.value = true;
 });
 
-useMeta(() => pageMeta(pageFromPath(route.path), localeFromPath(route.path), githubReposSnapshot));
+watch(
+  () => (routerReady.value ? route.path : undefined),
+  (path) => {
+    if (path !== undefined) {
+      syncPageMeta(pageMeta(pageFromPath(path), localeFromPath(path), githubReposSnapshot));
+    }
+  },
+  { flush: 'sync' },
+);
 </script>
 
 <template>

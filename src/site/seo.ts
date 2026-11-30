@@ -299,3 +299,29 @@ export function pageMeta(page: SitePage | undefined, locale: SiteLocale, repos: 
     },
   };
 }
+
+export function syncPageMeta({ title, meta, link, script }: ReturnType<typeof pageMeta>): void {
+  const nextTags = document.createDocumentFragment();
+  for (const [tagName, records] of Object.entries({ meta, link, script })) {
+    for (const { innerHTML, ...attributes } of Object.values<Record<string, string>>(records ?? {})) {
+      const tag = document.createElement(tagName);
+      tag.setAttribute('data-prerender-seo', '');
+      for (const [name, value] of Object.entries(attributes)) {
+        tag.setAttribute(name, value);
+      }
+      if (innerHTML !== undefined) tag.textContent = innerHTML;
+      nextTags.append(tag);
+    }
+  }
+
+  const head = document.head;
+  const previousTags = Array.from(head.querySelectorAll('[data-prerender-seo]'));
+  // Keep the previous canonical in place until its replacement is ready to insert.
+  const anchor = previousTags.find((tag) => tag.matches('link[rel="canonical"]')) ?? previousTags[0];
+  for (const tag of previousTags) {
+    if (tag !== anchor) tag.remove();
+  }
+  if (anchor) anchor.replaceWith(nextTags);
+  else head.append(nextTags);
+  document.title = title;
+}
