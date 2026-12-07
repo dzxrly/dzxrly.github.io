@@ -38,6 +38,7 @@ bus?.on('set-background-cover', (value: boolean) => {
             :key="option"
             v-ripple
             clickable
+            class="non-selectable"
             :class="{ 'language-current': option === locale }"
             :to="{ path: localizedPath(route.path, option), query: route.query, hash: route.hash }"
             :hreflang="locales[option].lang"

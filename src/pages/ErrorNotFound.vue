@@ -87,7 +87,10 @@ const route = useRoute();
           </div>
           <div class="w-1/2 md:w-full float-left leading-relaxed">
             <h2 class="text-3xl font-normal leading-1.3 mb-4">What can I do?</h2>
-            <router-link :to="localizedPath(pages.home, localeFromPath(route.path))">
+            <router-link
+              class="non-selectable"
+              :to="localizedPath(pages.home, localeFromPath(route.path))"
+            >
               {{ t('navigation.home') }}
             </router-link>
           </div>

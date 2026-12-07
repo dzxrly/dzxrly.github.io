@@ -18,9 +18,9 @@ const props = defineProps({
   <q-card
     class="open-source-package-info-card-wrapper expressive-card q-ma-sm rounded-borders column"
   >
-    <q-card-section class="non-selectable col-grow">
+    <q-card-section class="col-grow">
       <h3 class="expressive-card-title">{{ props.openSourcePackageInfo.packageName }}</h3>
-      <div class="row justify-start items-center full-width q-mt-md">
+      <div class="non-selectable row justify-start items-center full-width q-mt-md">
         <q-badge
           :label="props.openSourcePackageInfo.packageRegistryName"
           color="secondary"

@@ -17,6 +17,7 @@ const props = defineProps({
 <template>
   <div class="tool-site-info-card-wrapper full-width q-pa-sm">
     <a
+      class="non-selectable"
       style="display: block"
       :href="props.toolSiteInfo.siteUrl"
       target="_blank"
@@ -27,7 +28,7 @@ const props = defineProps({
         class="tool-site-info-card expressive-card full-width rounded-borders column relative-position"
         v-ripple
       >
-        <q-card-section class="non-selectable col-grow">
+        <q-card-section class="col-grow">
           <div class="expressive-card-heading">
             <h3 class="expressive-card-title">{{ props.toolSiteInfo.siteName[locale] }}</h3>
             <span class="card-arrow" aria-hidden="true"><q-icon name="open_in_new" /></span>

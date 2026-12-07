@@ -9,9 +9,9 @@ const { t } = useI18n();
 
 <template>
   <q-card class="repo-card-wrapper expressive-card q-ma-sm rounded-borders column">
-    <q-card-section class="non-selectable col-grow">
+    <q-card-section class="col-grow">
       <h3 class="expressive-card-title">{{ githubRepoInfo.name }}</h3>
-      <div class="row justify-start items-center full-width">
+      <div class="non-selectable row justify-start items-center full-width">
         <div v-if="githubRepoInfo.archived" class="row justify-center items-center q-mt-md q-mr-md">
           <q-badge
             v-if="githubRepoInfo.archived"
@@ -35,7 +35,7 @@ const { t } = useI18n();
       >
         {{ githubRepoInfo.description }}
       </p>
-      <div class="row justify-start items-center">
+      <div class="non-selectable row justify-start items-center">
         <q-badge v-if="!!githubRepoInfo.language" color="primary" outline>
           <q-icon name="language" class="q-mr-xs" />
           {{ githubRepoInfo.language }}
